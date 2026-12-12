@@ -3,7 +3,7 @@
      CARTELLONE BIBITE SHOP - PAGINA COMPLETA COMMENTATA
      Struttura: 1) <head> con librerie e stile (CSS)
                 2) <body> con gli elementi visibili
-                3) <script> con la logica (prenotazioni, suoni, conto alla rovescia)
+                3) <script> con la logica (prenotazioni, ricerca, suoni, conto alla rovescia)
      Ogni spiegazione è scritta come commento: la pagina non la mostra.
      ==================================================================== -->
 <html lang="it"> <!-- pagina in italiano -->
@@ -48,11 +48,9 @@ body{margin:0;padding:0 0 calc(122px + env(safe-area-inset-bottom,0px));backgrou
 .xmas-lights::before{background-image:linear-gradient(90deg,#1b3b30 0 2px,transparent 2px),linear-gradient(90deg,transparent 0 48px,#1b3b30 48px 50px,transparent 50px),radial-gradient(circle at 12px 15px,#ff5a5f 0 4px,rgba(255,90,95,.5) 5px,transparent 12px),radial-gradient(circle at 60px 15px,#4cc9f0 0 4px,rgba(76,201,240,.5) 5px,transparent 12px);background-position:11px 2px,11px 2px,0 0,0 0;background-size:96px 9px,96px 9px,96px 30px,96px 30px}
 .xmas-lights::after{animation-delay:-.8s;background-size:96px 30px;background-image:radial-gradient(circle at 36px 15px,#ffd166 0 4px,rgba(255,209,102,.5) 5px,transparent 12px),radial-gradient(circle at 84px 15px,#57e389 0 4px,rgba(87,227,137,.5) 5px,transparent 12px)}
 
-/* ================= BANNER E CONTO ALLA ROVESCIA ================= */
-/* Banner "Clicca sui numeri liberi..." */
-.scrolling-banner{background:linear-gradient(90deg,rgba(230,57,70,.25),rgba(42,157,143,.25));border:1px solid rgba(255,209,102,.4);color:#ffd166;padding:12px;border-radius:14px;margin:20px 0;font-weight:600;font-size:.9em;text-transform:uppercase;letter-spacing:1px;box-shadow:0 0 20px rgba(230,57,70,.2);text-align:center}
+/* ================= CONTO ALLA ROVESCIA ================= */
 /* Card del conto alla rovescia (titolo + giorni/ore/minuti/secondi) */
-.countdown-card{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin:0 0 14px;padding:12px;border-radius:14px;text-align:center;background:linear-gradient(90deg,rgba(42,157,143,.25),rgba(230,57,70,.25));border:1px solid rgba(255,209,102,.4);box-shadow:0 0 20px rgba(230,57,70,.2);color:#ffd166;font-size:.9em;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.countdown-card{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin:18px 0 14px;padding:12px;border-radius:14px;text-align:center;background:linear-gradient(90deg,rgba(42,157,143,.25),rgba(230,57,70,.25));border:1px solid rgba(255,209,102,.4);box-shadow:0 0 20px rgba(230,57,70,.2);color:#ffd166;font-size:.9em;font-weight:600;text-transform:uppercase;letter-spacing:1px}
 /* Riga con i quattro numeri */
 .countdown-time{display:inline-flex;gap:10px;align-items:baseline}
 /* Numero grande (bianco, cifre di larghezza fissa per non "ballare") */
@@ -66,24 +64,35 @@ body{margin:0;padding:0 0 calc(122px + env(safe-area-inset-bottom,0px));backgrou
 /* ...e mostra il messaggio finale */
 .countdown-card.finita .countdown-done{display:block}
 
-/* ================= CARD (nome/indirizzo, tabellone, premio) ================= */
-/* Stile comune alle tre card: sfondo scuro sfumato, bordo dorato, ombra */
-.user-fields,.tombola-section,.prize-section{background:linear-gradient(135deg,rgba(18,38,32,.95),rgba(30,20,20,.9));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:20px;border-radius:18px;margin-bottom:22px;border:1px solid var(--border-glass);box-shadow:0 8px 32px rgba(0,0,0,.5),inset 0 0 15px rgba(230,57,70,.1);position:relative;overflow:hidden}
+/* ================= CARD (nome/indirizzo, ricerca, tabellone, premio) ================= */
+/* Stile comune alle card: sfondo scuro sfumato, bordo dorato, ombra */
+.user-fields,.search-box,.tombola-section,.prize-section{background:linear-gradient(135deg,rgba(18,38,32,.95),rgba(30,20,20,.9));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:20px;border-radius:18px;margin-bottom:22px;border:1px solid var(--border-glass);box-shadow:0 8px 32px rgba(0,0,0,.5),inset 0 0 15px rgba(230,57,70,.1);position:relative;overflow:hidden}
 /* Alberello decorativo semitrasparente nell'angolo di ogni card */
-.user-fields::before,.tombola-section::before,.prize-section::before{content:"🎄";position:absolute;top:-10px;right:-10px;font-size:4rem;opacity:.05;pointer-events:none}
-/* Titolo della card con nome e indirizzo */
-.user-fields strong{color:var(--primary-glow);font-size:.9em;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
-/* Campi di testo (cognome, indirizzo) */
-.user-fields input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);font-size:.95em;background:rgba(0,0,0,.4);color:#fff;outline:none;transition:all .3s}
+.user-fields::before,.search-box::before,.tombola-section::before,.prize-section::before{content:"🎄";position:absolute;top:-10px;right:-10px;font-size:4rem;opacity:.05;pointer-events:none}
+/* Titolo delle card */
+.user-fields strong,.search-box strong{display:block;color:var(--primary-glow);font-size:.95em;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+/* Campi di testo (cognome, indirizzo, ricerca) */
+.user-fields input,.search-box input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);font-size:.95em;background:rgba(0,0,0,.4);color:#fff;outline:none;transition:all .3s;margin-bottom:8px}
 /* Campo selezionato: bordo dorato e bagliore */
-.user-fields input:focus{border-color:var(--primary-glow);box-shadow:0 0 12px rgba(255,209,102,.3);background:rgba(0,0,0,.6)}
-/* Card nascosta finché non scegli dei numeri (!important batte la regola "display" sopra) */
-.user-fields[hidden]{display:none!important}
-/* Animazione di comparsa della card */
-.user-fields.reveal{animation:fieldsIn .45s ease-out both}
-/* Frase sotto i campi ("premi di nuovo Invia Scelta") */
-.user-fields-hint{margin-top:10px;font-size:.8em;line-height:1.35;color:var(--text-muted);text-align:center}
+.user-fields input:focus,.search-box input:focus{border-color:var(--primary-glow);box-shadow:0 0 12px rgba(255,209,102,.3);background:rgba(0,0,0,.6)}
+/* Card nascoste finché non vengono attivate */
+.user-fields[hidden],.search-box[hidden]{display:none!important}
+/* Animazione di comparsa delle card */
+.user-fields.reveal,.search-box.reveal{animation:fieldsIn .45s ease-out both}
+/* Frase sotto i campi */
+.user-fields-hint{margin-top:6px;font-size:.8em;line-height:1.35;color:var(--text-muted);text-align:center}
 .user-fields-hint b{color:var(--primary-glow)}
+
+/* ================= BOX RICERCA NUMERO ================= */
+.search-box{border:1.5px solid var(--primary-glow)}
+.search-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.search-header strong{margin:0}
+.btn-close-search{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:4px 10px;font-size:.8em;cursor:pointer}
+.btn-close-search:hover{background:rgba(230,57,70,.4);border-color:#e63946}
+.search-results{margin-top:8px;font-size:.88em;color:var(--text-muted);text-align:center}
+.search-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.search-badge{background:linear-gradient(135deg,#ffd166,#f4a261);color:#07130f;font-weight:800;padding:5px 10px;border-radius:8px;font-size:.95em;cursor:pointer;box-shadow:0 2px 8px rgba(255,209,102,.4);transition:transform .15s}
+.search-badge:active{transform:scale(.94)}
 
 /* ================= TABELLONE NUMERI ================= */
 /* Il tabellone ha bordo dorato più marcato e meno spazio interno */
@@ -110,6 +119,9 @@ body{margin:0;padding:0 0 calc(122px + env(safe-area-inset-bottom,0px));backgrou
 .num-cell.selected{background:linear-gradient(135deg,#2a9d8f,#1d6f64);color:#fff;border-color:#ffd166;box-shadow:inset 0 3px 6px rgba(0,0,0,.4),0 0 6px rgba(42,157,143,.8)}
 /* Casella ROSSA: numero già prenotato */
 .num-cell.booked{background:linear-gradient(135deg,#e63946,#9b111e);color:#ffd166;border-color:#ffd166;cursor:pointer;opacity:.9;box-shadow:inset 0 3px 6px rgba(0,0,0,.5)}
+/* Casella TROVATA dalla ricerca: bordo oro acceso e pulsazione */
+.num-cell.booked.search-match{background:linear-gradient(135deg,#ffd166,#e76f51)!important;color:#07130f!important;border:2px solid #fff!important;z-index:4;transform:scale(1.06);box-shadow:0 0 14px #ffd166,0 0 24px rgba(255,209,102,.8)!important;animation:searchPulse 1.2s ease-in-out infinite}
+.num-cell.booked.search-match span.owner{color:#07130f!important;font-weight:800}
 /* Numero prenotato OGGI: bordo bianco e pulsazione luminosa */
 .num-cell.booked.new-today{z-index:2;border-color:#fff;color:#fff;animation:todayPulse 1.6s ease-in-out infinite}
 /* Riflesso di luce che attraversa la casella di oggi */
@@ -175,21 +187,24 @@ body{margin:0;padding:0 0 calc(122px + env(safe-area-inset-bottom,0px));backgrou
 #ownerTip.below::after{bottom:auto;top:-7px;border:0;border-left:1px solid var(--primary-glow);border-top:1px solid var(--primary-glow)}
 
 /* ================= FOOTER E PULSANTE ================= */
-/* Barra fissa in basso con il pulsante di invio */
+/* Barra fissa in basso con il pulsante */
 .footer{position:fixed;bottom:var(--bar-h);left:0;width:100%;background:rgba(7,19,16,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 16px;border-top:1px solid rgba(255,209,102,.2);display:flex;justify-content:center;align-items:center;z-index:101}
 /* Striscia sottile sotto il pulsante: copre la zona della barra home dell'iPhone */
 .footer-bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar-h);z-index:101;pointer-events:none;background:rgba(7,19,16,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border-glass);box-shadow:0 -4px 30px rgba(0,0,0,.6)}
-/* Pulsante "Invia Scelta": sfumato rosso-verde WhatsApp */
-.btn-order{background:linear-gradient(135deg,#e63946 0%,#25d366 100%);color:#fff;border:none;padding:10px 12px;border-radius:14px;font-size:clamp(13px,3.6vw,16px);line-height:1.15;font-weight:700;cursor:pointer;width:100%;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 20px rgba(37,211,102,.4);transition:all .2s;letter-spacing:.5px}
+/* Pulsante principale in basso */
+.btn-order{background:linear-gradient(135deg,#e63946 0%,#d62828 100%);color:#fff;border:1px solid rgba(255,209,102,.5);padding:12px 16px;border-radius:14px;font-size:clamp(14px,3.8vw,16px);line-height:1.2;font-weight:700;cursor:pointer;width:100%;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 20px rgba(230,57,70,.45);transition:all .2s;letter-spacing:.5px}
+/* Stile verde WhatsApp quando l'utente ha selezionato dei numeri da inviare */
+.btn-order.ready-send{background:linear-gradient(135deg,#e63946 0%,#25d366 100%);border:none;box-shadow:0 0 20px rgba(37,211,102,.4)}
 /* Si rimpicciolisce un po' mentre lo premi */
 .btn-order:active{transform:scale(.98)}
 /* Bagliore più forte con il mouse sopra */
-.btn-order:hover{box-shadow:0 0 30px rgba(37,211,102,.6)}
-/* Icona WhatsApp dentro il pulsante */
+.btn-order:hover{box-shadow:0 0 28px rgba(255,209,102,.55)}
+/* Icona dentro il pulsante */
 .btn-order svg{width:20px;height:20px;flex:0 0 auto}
-/* Testo del pulsante su due righe (scritta + totale) */
+/* Testo del pulsante */
 .btn-label{display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap}
-.btn-label small{font-size:.85em;font-weight:600;opacity:.95}
+.btn-label small{font-size:.82em;font-weight:600;opacity:.92;color:#ffd166}
+.btn-order.ready-send .btn-label small{color:#fff}
 /* Su schermi piccolissimi nasconde l'icona per far stare il testo */
 @media(max-width:340px){.btn-order svg{display:none}}
 
@@ -209,56 +224,34 @@ html::before{content:"";position:fixed;left:0;right:0;top:-600px;bottom:0;z-inde
 .xmas-snow::after{opacity:.75;background-size:250px 250px;animation:xmasFall 13s linear infinite;background-image:radial-gradient(2.5px 2.5px at 70px 90px,rgba(255,255,255,.9),transparent 70%),radial-gradient(2px 2px at 180px 40px,rgba(255,255,255,.85),transparent 70%),radial-gradient(2.5px 2.5px at 130px 190px,rgba(255,255,255,.9),transparent 70%),radial-gradient(2px 2px at 20px 210px,rgba(255,255,255,.8),transparent 70%)}
 
 /* ================= ANIMAZIONI (@keyframes) ================= */
-/* Ogni riga definisce una animazione richiamata sopra con "animation:nome ..." */
-/* Cornice del logo: il colore scorre */
 @keyframes rotateElectric{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-/* Cornice del logo: leggero sfarfallio dell'alone */
 @keyframes electricFlicker{0%,100%{opacity:1;filter:drop-shadow(0 0 8px #e63946)}50%{opacity:.9;filter:drop-shadow(0 0 15px #ffd166)}}
-/* Luci di Natale: lampeggio */
 @keyframes xmasBlink{0%,100%{opacity:1}50%{opacity:.2}}
-/* Sfondo: spostamento e zoom lenti */
 @keyframes bgDrift{from{transform:translate3d(-2%,-1.5%,0) scale(1.02)}to{transform:translate3d(2%,1.5%,0) scale(1.08)}}
-/* Bagliori: spostamento e rotazione lenti */
 @keyframes glowDrift{from{transform:translate3d(-4%,2%,0) rotate(0)}to{transform:translate3d(4%,-3%,0) rotate(12deg)}}
-/* Neve: caduta verso il basso */
 @keyframes snowFall{to{transform:translateY(600px)}}
 @keyframes xmasFall{to{transform:translateY(500px)}}
-/* Neve: dondolio laterale */
 @keyframes xmasSway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
-/* Card nome/indirizzo: compare dall'alto sfumando */
 @keyframes fieldsIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-/* Raggi dorati: rotazione continua */
 @keyframes raysSpin{to{transform:rotate(360deg)}}
-/* Alone del premio: pulsazione */
 @keyframes auraPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-/* Foto del premio: galleggia su e giù */
 @keyframes levitate{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-9px) rotate(.6deg)}}
-/* Bordo dorato del premio: bagliore che respira */
 @keyframes goldGlow{0%,100%{box-shadow:0 0 0 2px rgba(255,209,102,.6),0 0 18px rgba(255,209,102,.45)}50%{box-shadow:0 0 0 2px rgba(255,209,102,1),0 0 34px rgba(255,209,102,.85),0 0 60px rgba(230,57,70,.35)}}
-/* Riflesso dorato sulla foto */
 @keyframes shineSweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
-/* Ombra sotto la foto */
 @keyframes groundShadow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(.8);opacity:.4}}
-/* Scintille fisse: appaiono, ruotano e spariscono */
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
-/* Scoppio di stelle: si allontanano dal punto di tocco e svaniscono */
 @keyframes burst{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(180deg)}}
-/* Numeri prenotati oggi: pulsazione luminosa */
 @keyframes todayPulse{0%,100%{box-shadow:inset 0 3px 6px rgba(0,0,0,.5),0 0 6px rgba(255,209,102,.7),0 0 12px rgba(255,209,102,.4);filter:brightness(1)}50%{box-shadow:inset 0 3px 6px rgba(0,0,0,.3),0 0 14px rgba(255,255,255,.95),0 0 28px rgba(255,209,102,.9);filter:brightness(1.35)}}
-/* Riflesso di luce che attraversa le caselle */
+@keyframes searchPulse{0%,100%{transform:scale(1.04)}50%{transform:scale(1.12)}}
 @keyframes todaySweep{0%,35%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
-/* Stellina nell'angolo che brilla */
 @keyframes todayTwinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(90deg)}}
-/* Anello luminoso quando scegli un numero */
 @keyframes pickRing{0%{box-shadow:0 0 0 0 rgba(255,209,102,.95),0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 14px rgba(255,209,102,0),0 0 30px 12px rgba(255,209,102,0)}}
-/* Particelle di Natale: volano, ruotano, cadono e svaniscono */
 @keyframes xmFly{
 0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}
 60%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(calc(var(--rot) * .6))}
 100%{opacity:0;transform:translate(calc(-50% + var(--dx) * 1.2),calc(-50% + var(--dy) + 40px)) scale(.8) rotate(var(--rot))}}
-/* Se il telefono ha "riduci movimento" attivo: spegne animazioni, neve e particelle per accessibilità */
 @media(prefers-reduced-motion:reduce){
-body::before,body::after,.prize-rays,.prize-aura,.prize-float,.prize-ground,.sparkle,.user-fields.reveal,.xmas-lights::before,.xmas-lights::after,.num-cell.booked.new-today,.num-cell.booked.new-today::before,.num-cell.selected::before,.num-cell.just-picked{animation:none}
+body::before,body::after,.prize-rays,.prize-aura,.prize-float,.prize-ground,.sparkle,.user-fields.reveal,.search-box.reveal,.xmas-lights::before,.xmas-lights::after,.num-cell.booked.new-today,.num-cell.booked.new-today::before,.num-cell.selected::before,.num-cell.just-picked,.num-cell.booked.search-match{animation:none}
 html::before,.xmas-snow,.prize-shine,.num-cell.booked.new-today::after,.num-cell.just-picked::after,.xm-fx{display:none}
 .sparkle{opacity:.8}
 .num-cell.booked.new-today{box-shadow:inset 0 3px 6px rgba(0,0,0,.3),0 0 14px rgba(255,255,255,.95),0 0 24px rgba(255,209,102,.9)}
@@ -290,11 +283,6 @@ html::before,.xmas-snow,.prize-shine,.num-cell.booked.new-today::after,.num-cell
 
 <!-- ================= CONTENUTO ================= -->
 <div class="container">
-    <!-- Banner con l'istruzione principale -->
-    <div class="scrolling-banner">
-        <span>Clicca sui numeri liberi per prenotarli • Paga comodamente da vicino</span>
-    </div>
-
     <!-- Conto alla rovescia: gli id (cdDays, cdHours...) sono riempiti dallo script ogni secondo -->
     <div class="countdown-card" id="countdownBox">
         <span class="countdown-title"> Estrazione tra</span> <!-- titolo -->
@@ -305,6 +293,16 @@ html::before,.xmas-snow,.prize-shine,.num-cell.booked.new-today::after,.num-cell
             <span class="cd-unit"><b id="cdSeconds">--</b><small>s</small></span> <!-- secondi -->
         </span>
         <span class="countdown-done"> È il momento dell'estrazione!</span> <!-- visibile solo a conto finito -->
+    </div>
+
+    <!-- Riquadro di ricerca per trovare i propri numeri prenotati -->
+    <div class="search-box" id="searchBox" hidden>
+        <div class="search-header">
+            <strong>🔍 Trova il tuo numero</strong>
+            <button type="button" class="btn-close-search" onclick="closeSearch()">Chiudi ✕</button>
+        </div>
+        <input type="text" id="searchInput" placeholder="Scrivi il tuo Cognome o Nome..." oninput="filterMyNumbers()">
+        <div class="search-results" id="searchResults">Digita il tuo nome per illuminare i tuoi numeri sul tabellone.</div>
     </div>
 
     <!-- Tabellone: i 90 numeri vengono inseriti dallo script dentro #tombolaGrid -->
@@ -347,14 +345,14 @@ html::before,.xmas-snow,.prize-shine,.num-cell.booked.new-today::after,.num-cell
 
 <!-- ================= FOOTER FISSO CON IL PULSANTE ================= -->
 <div class="footer">
-    <!-- Al tocco esegue sendWhatsApp() (nello script): 1° tocco apre la card dati, 2° tocco invia -->
-    <button class="btn-order" onclick="sendWhatsApp()">
-        <!-- Icona WhatsApp (disegno vettoriale) -->
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.57 6.57 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.068-.315-.099-.447.099-.133.197-.513.646-.629.776-.117.13-.232.148-.43.05-.197-.099-.834-.308-1.587-.979-.586-.522-.982-1.168-1.097-1.365-.116-.197-.012-.304.086-.402.088-.088.197-.232.296-.347.099-.116.132-.197.197-.33.066-.133.033-.248-.016-.347-.05-.099-.447-1.077-.612-1.474-.161-.387-.325-.335-.447-.34-.117-.005-.251-.005-.385-.005-.133 0-.35.05-.533.248-.183.197-.7.684-.7 1.667 0 .984.717 1.937.817 2.069.101.133 1.41 2.154 3.417 3.023.477.207.85.33 1.14.423.477.152.911.13 1.254.079.384-.057 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.133-.379-.232z"/>
+    <!-- Se non ci sono numeri selezionati apre "Trova il tuo numero"; se ci sono numeri selezionati avvia la prenotazione WhatsApp -->
+    <button class="btn-order" id="mainActionBtn" onclick="handleMainAction()">
+        <!-- Icona lente (cambia in WhatsApp quando selezioni dei numeri) -->
+        <svg id="btnIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
         </svg>
-        <!-- Testo del pulsante: "Invia Scelta" + totale in euro (total-val è aggiornato dallo script) -->
-        <span class="btn-label">Invia Scelta<small>€ <span id="total-val">0.00</span></small></span>
+        <!-- Testo del pulsante -->
+        <span class="btn-label" id="btnLabel">Trova il tuo numero<small>Controlla i numeri prenotati</small></span>
     </button>
 </div>
 <div class="footer-bar" aria-hidden="true"></div> <!-- striscia sotto il footer (zona barra home iPhone) -->
@@ -367,6 +365,7 @@ const PRICE_PER_NUMBER = 4.00;     // prezzo di ogni numero in euro
 let selectedNumbers = [];          // numeri che il cliente sta scegliendo adesso, es. ["07","23"]
 let bookedDatabase = {};           // numeri già prenotati: { "07": "Rossi Mario", ... }
 let bookedAt = {};                 // quando è stato prenotato ogni numero (serve per far luccicare quelli di oggi)
+let currentSearchQuery = "";       // testo attualmente cercato dall'utente
 let db = null;                     // collegamento a Firestore (resta null se Firebase non parte)
 
 /* Dati del tuo progetto Firebase: sono pubblici per natura, la sicurezza sta nelle regole Firestore */
@@ -392,6 +391,7 @@ try {
             bookedAt[doc.id] = doc.data().prenotatoIl;     // undefined = vecchia prenotazione, null = sta ancora salvando
         });
         renderTombola();                      // ridisegna il tabellone con i dati nuovi
+        if (currentSearchQuery) filterMyNumbers(); // aggiorna anche l'eventuale ricerca attiva
     });
 } catch (e) {
     console.error("Errore Firebase:", e);     // se Firebase non parte lo scrive nella console
@@ -416,6 +416,7 @@ function isBookedToday(v) {
 function renderTombola() {
     const grid = document.getElementById('tombolaGrid');   // contenitore dei 90 numeri
     if (!grid) return;                                      // se manca nella pagina, esce
+    const q = currentSearchQuery.trim().toLowerCase();      // eventuale testo cercato
     let html = '';                                          // qui si costruisce l'HTML di tutte le caselle
     for (let i = 1; i <= 90; i++) {
         const numStr = i < 10 ? '0' + i : '' + i;           // 1 diventa "01", 12 resta "12"
@@ -423,8 +424,9 @@ function renderTombola() {
         if (owner) {
             const safeName = escapeHtml(owner);             // nome reso sicuro
             const todayCls = isBookedToday(bookedAt[numStr]) ? ' new-today' : '';  // classe che fa luccicare i numeri di oggi
+            const matchCls = (q.length >= 2 && owner.toLowerCase().includes(q)) ? ' search-match' : ''; // evidenzia se corrisponde alla ricerca
             // casella rossa (occupata): data-num e data-owner servono al fumetto con il nome
-            html += `<div class="num-cell booked${todayCls}" data-num="${numStr}" data-owner="${safeName}">${numStr}<span class="owner">${safeName}</span></div>`;
+            html += `<div class="num-cell booked${todayCls}${matchCls}" id="num-${numStr}" data-num="${numStr}" data-owner="${safeName}">${numStr}<span class="owner">${safeName}</span></div>`;
         } else {
             const selClass = selectedNumbers.includes(numStr) ? 'selected' : '';  // verde se scelto dal cliente
             // casella libera: al tocco chiama toggleNumber
@@ -432,63 +434,124 @@ function renderTombola() {
         }
     }
     grid.innerHTML = html;   // sostituisce tutte le caselle in un colpo solo
-    updateTotal();           // aggiorna il totale in euro sul pulsante
+    updateTotal();           // aggiorna il pulsante in basso
+}
+
+/* ---------- 4B. RICERCA DEL PROPRIO NUMERO ---------- */
+function openSearch() {
+    const box = document.getElementById('searchBox');
+    if (!box) return;
+    box.hidden = false;
+    box.classList.remove('reveal'); void box.offsetWidth; box.classList.add('reveal');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.focus({ preventScroll: true });
+    }, 350);
+}
+
+function closeSearch() {
+    const box = document.getElementById('searchBox');
+    const inp = document.getElementById('searchInput');
+    if (box) box.hidden = true;
+    if (inp) inp.value = '';
+    currentSearchQuery = '';
+    renderTombola();
+}
+
+function filterMyNumbers() {
+    const inp = document.getElementById('searchInput');
+    const res = document.getElementById('searchResults');
+    if (!inp || !res) return;
+    currentSearchQuery = inp.value;
+    const q = currentSearchQuery.trim().toLowerCase();
+
+    if (q.length < 2) {
+        res.innerHTML = 'Scrivi almeno 2 lettere del tuo nome o cognome.';
+        renderTombola();
+        return;
+    }
+
+    const found = [];
+    for (let i = 1; i <= 90; i++) {
+        const numStr = i < 10 ? '0' + i : '' + i;
+        const owner = bookedDatabase[numStr];
+        if (owner && owner.toLowerCase().includes(q)) {
+            found.push({ num: numStr, owner: owner });
+        }
+    }
+
+    renderTombola();
+
+    if (found.length === 0) {
+        res.innerHTML = `Nessun numero trovato per "<b>${escapeHtml(currentSearchQuery.trim())}</b>".`;
+    } else {
+        const badges = found.map(item => 
+            `<span class="search-badge" onclick="highlightCell('${item.num}')" title="${escapeHtml(item.owner)}">#${item.num}</span>`
+        ).join('');
+        res.innerHTML = `Trovati <b style="color:#ffd166">${found.length}</b> ${found.length === 1 ? 'numero' : 'numeri'} (tocca un numero per vederlo):<div class="search-badges">${badges}</div>`;
+    }
+}
+
+function highlightCell(numStr) {
+    const cell = document.getElementById(`num-${numStr}`);
+    if (cell) {
+        cell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        cell.click(); // apre anche il fumetto col nome completo
+    }
 }
 
 /* ---------- 5. EFFETTI DI NATALE ---------- */
 
 /* 🎄 Stelline, neve, alberelli e regali che escono dalla casella toccata */
 function xmasBurst(cell, picked) {
-    // niente effetto se manca la casella o se l'utente ha disattivato le animazioni nel telefono
     if (!cell || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = cell.getBoundingClientRect();                         // posizione della casella sullo schermo
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;     // centro della casella
-    const emojis = ['❄️', '⭐', '🎄', '🎁', '🔔'];                  // simboli grandi (uno ogni tre particelle)
-    const glyphs = ['\u2726\uFE0E', '\u2727\uFE0E', '\u2744\uFE0E']; // stelline e fiocchi semplici
-    const colors = ['#ffd166', '#ff5a5f', '#57e389', '#ffffff', '#4cc9f0']; // oro, rosso, verde, bianco, azzurro
-    const n = picked ? 12 : 5;                                      // 12 particelle alla selezione, 5 alla deselezione
+    const r = cell.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const emojis = ['❄️', '⭐', '🎄', '🎁', '🔔'];
+    const glyphs = ['\u2726\uFE0E', '\u2727\uFE0E', '\u2744\uFE0E'];
+    const colors = ['#ffd166', '#ff5a5f', '#57e389', '#ffffff', '#4cc9f0'];
+    const n = picked ? 12 : 5;
     for (let i = 0; i < n; i++) {
-        const p = document.createElement('span');                   // una particella
-        const a = (Math.PI * 2 * i / n) + Math.random() * 0.5;      // direzione di lancio
-        const d = picked ? 38 + Math.random() * 52 : 16 + Math.random() * 22;  // distanza di lancio
-        const emoji = picked && i % 3 === 0;                        // ogni terza particella è un'emoji
-        p.className = 'xm-fx';                                      // classe CSS con l'animazione di volo
+        const p = document.createElement('span');
+        const a = (Math.PI * 2 * i / n) + Math.random() * 0.5;
+        const d = picked ? 38 + Math.random() * 52 : 16 + Math.random() * 22;
+        const emoji = picked && i % 3 === 0;
+        p.className = 'xm-fx';
         p.textContent = !picked ? '\u2744\uFE0E' : emoji ? emojis[Math.floor(i / 3) % emojis.length] : glyphs[i % glyphs.length];
-        // variabili CSS: posizione, dimensione, colore, spostamento (--dx/--dy), rotazione e durata
         p.style.cssText = `left:${cx}px;top:${cy}px;font-size:${emoji ? 15 : 11 + Math.random() * 10}px;color:${colors[i % colors.length]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 14}px;--rot:${Math.round(Math.random() * 360 - 180)}deg;--t:${(0.8 + Math.random() * 0.4).toFixed(2)}s`;
-        document.body.appendChild(p);                               // la mostra
-        setTimeout(() => p.remove(), 1300);                         // la toglie dopo 1,3 secondi
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1300);
     }
 }
 
 /* 🔔 Tintinnio di campanelle generato dal browser (nessun file audio) */
-let xmAudio = null;                                                 // motore audio, creato una sola volta
+let xmAudio = null;
 function xmasSound(picked) {
     try {
-        const AC = window.AudioContext || window.webkitAudioContext; // compatibilità Safari
-        if (!AC) return;                                            // browser senza audio: esce
-        if (!xmAudio) xmAudio = new AC();                           // crea il motore audio al primo uso
-        if (xmAudio.state === 'suspended') xmAudio.resume();        // lo sblocca (i telefoni lo tengono fermo finché non tocchi)
-        const ctx = xmAudio, t0 = ctx.currentTime + 0.01;           // t0 = istante di partenza
-        const scale = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093];   // frequenze: do re mi sol la do
-        const start = Math.floor(Math.random() * 3);                // sceglie da quale nota partire
-        const notes = picked ? [scale[start], scale[start + 1], scale[start + 3]] : [scale[2], scale[0]]; // 3 note alla selezione, 2 alla deselezione
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!xmAudio) xmAudio = new AC();
+        if (xmAudio.state === 'suspended') xmAudio.resume();
+        const ctx = xmAudio, t0 = ctx.currentTime + 0.01;
+        const scale = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093];
+        const start = Math.floor(Math.random() * 3);
+        const notes = picked ? [scale[start], scale[start + 1], scale[start + 3]] : [scale[2], scale[0]];
         notes.forEach((f, i) => {
-            const t = t0 + i * (picked ? 0.07 : 0.09);              // ritardo tra una nota e l'altra
-            [[f, 1], [f * 2.76, 0.35]].forEach(([freq, vol]) => {   // nota base + armonica: dà il timbro "campanella"
-                const o = ctx.createOscillator(), g = ctx.createGain(); // oscillatore (suono) e volume
-                o.type = 'sine'; o.frequency.value = freq;          // onda morbida alla frequenza scelta
-                g.gain.setValueAtTime(0.0001, t);                   // volume iniziale quasi zero
-                g.gain.exponentialRampToValueAtTime(0.10 * vol * (picked ? 1 : 0.6), t + 0.008); // attacco rapido
-                g.gain.exponentialRampToValueAtTime(0.0001, t + (picked ? 0.7 : 0.35));           // dissolvenza
-                o.connect(g); g.connect(ctx.destination);           // collega suono -> volume -> altoparlante
-                o.start(t); o.stop(t + 0.75);                       // avvia e ferma
+            const t = t0 + i * (picked ? 0.07 : 0.09);
+            [[f, 1], [f * 2.76, 0.35]].forEach(([freq, vol]) => {
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = 'sine'; o.frequency.value = freq;
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.10 * vol * (picked ? 1 : 0.6), t + 0.008);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + (picked ? 0.7 : 0.35));
+                o.connect(g); g.connect(ctx.destination);
+                o.start(t); o.stop(t + 0.75);
             });
         });
-    } catch (e) {}                                                  // se l'audio fallisce, la pagina continua senza suono
+    } catch (e) {}
 }
 
-// Restituisce il motore audio già sbloccato (da chiamare mentre il tocco è ancora valido)
 function xmasCtx() {
     try {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -505,10 +568,9 @@ function xmasSendSound() {
     if (!ctx) return;
     try {
         const t0 = ctx.currentTime + 0.02;
-        // [frequenza, ritardo in secondi]: do mi sol do, poi accordo finale
         const seq = [[1046.5, 0], [1318.5, 0.09], [1568, 0.18], [2093, 0.27], [1568, 0.42], [2093, 0.42], [2637, 0.42]];
         seq.forEach(([f, dt], i) => {
-            const t = t0 + dt, last = i >= 4;                       // last = le note dell'accordo finale (più lunghe)
+            const t = t0 + dt, last = i >= 4;
             [[f, 1], [f * 2.76, 0.35]].forEach(([freq, vol]) => {
                 const o = ctx.createOscillator(), g = ctx.createGain();
                 o.type = 'sine'; o.frequency.value = freq;
@@ -522,209 +584,221 @@ function xmasSendSound() {
     } catch (e) {}
 }
 
-/* ---------- 6. SCELTA DEI NUMERI ---------- */
+/* ---------- 6. SCELTA DEI NUMERI E GESTIONE PULSANTE ---------- */
 
-// Chiamata al tocco di un numero libero: lo seleziona o lo deseleziona
 function toggleNumber(num) {
-    if (bookedDatabase[num]) return;                         // se è già prenotato non fa nulla
-    const index = selectedNumbers.indexOf(num);              // posizione nella lista scelti (-1 = non scelto)
-    const cell = document.getElementById(`num-${num}`);      // la casella toccata
-    if (index > -1) {                                        // era già scelto: lo toglie
-        selectedNumbers.splice(index, 1);                    // lo rimuove dalla lista
-        if (cell) cell.classList.remove('selected');         // toglie il verde
-        xmasBurst(cell, false);                              // effetto leggero di deselezione
-        xmasSound(false);                                    // suono di deselezione
-    } else {                                                 // non era scelto: lo aggiunge
-        selectedNumbers.push(num);                           // lo mette nella lista
+    if (bookedDatabase[num]) return;
+    const index = selectedNumbers.indexOf(num);
+    const cell = document.getElementById(`num-${num}`);
+    if (index > -1) {
+        selectedNumbers.splice(index, 1);
+        if (cell) cell.classList.remove('selected');
+        xmasBurst(cell, false);
+        xmasSound(false);
+    } else {
+        selectedNumbers.push(num);
         if (cell) {
-            cell.classList.add('selected');                  // colora di verde
-            cell.classList.remove('just-picked'); void cell.offsetWidth; // trucco per riavviare l'animazione
-            cell.classList.add('just-picked');               // anello luminoso di selezione
-            setTimeout(() => cell.classList.remove('just-picked'), 800); // lo toglie a fine animazione
+            cell.classList.add('selected');
+            cell.classList.remove('just-picked'); void cell.offsetWidth;
+            cell.classList.add('just-picked');
+            setTimeout(() => cell.classList.remove('just-picked'), 800);
         }
-        xmasBurst(cell, true);                               // effetto completo di selezione
-        xmasSound(true);                                     // suono di selezione
+        xmasBurst(cell, true);
+        xmasSound(true);
     }
-    updateTotal();                                           // aggiorna il totale
+    updateTotal();
 }
 
-// Mostra la card con nome e indirizzo. Restituisce true se l'ha appena aperta, false se era già aperta
 function showUserFields() {
     const box = document.getElementById('userFields');
-    if (!box || !box.hidden) return false;                   // già visibile (oppure non esiste)
-    box.hidden = false;                                      // la mostra
-    box.classList.remove('reveal'); void box.offsetWidth; box.classList.add('reveal'); // animazione di comparsa
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' }); // scorre fino alla card
-    // dopo l'animazione mette il cursore nel campo Cognome (solo se è vuoto)
+    if (!box || !box.hidden) return false;
+    box.hidden = false;
+    box.classList.remove('reveal'); void box.offsetWidth; box.classList.add('reveal');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(function () { const c = document.getElementById('cognome'); if (c && !c.value) c.focus({ preventScroll: true }); }, 450);
     return true;
 }
 
-// Nasconde la card con nome e indirizzo
 function hideUserFields() {
     const box = document.getElementById('userFields');
     if (box) box.hidden = true;
 }
 
-// Aggiorna il totale sul pulsante e nasconde la card se non c'è nessun numero scelto
+// Aggiorna l'aspetto e il testo del pulsante in basso in base a ciò che sta facendo l'utente
 function updateTotal() {
-    if (selectedNumbers.length === 0) hideUserFields();
-    const totalEl = document.getElementById('total-val');
-    if (totalEl) totalEl.innerText = (selectedNumbers.length * PRICE_PER_NUMBER).toFixed(2); // es. "12.00"
+    const btn = document.getElementById('mainActionBtn');
+    const icon = document.getElementById('btnIcon');
+    const label = document.getElementById('btnLabel');
+    if (!btn || !icon || !label) return;
+
+    if (selectedNumbers.length === 0) {
+        hideUserFields();
+        btn.classList.remove('ready-send');
+        // Icona Lente di ingrandimento
+        icon.innerHTML = '<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>';
+        label.innerHTML = 'Trova il tuo numero<small>Controlla i numeri prenotati</small>';
+    } else {
+        btn.classList.add('ready-send');
+        // Icona WhatsApp
+        icon.innerHTML = '<path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.57 6.57 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.068-.315-.099-.447.099-.133.197-.513.646-.629.776-.117.13-.232.148-.43.05-.197-.099-.834-.308-1.587-.979-.586-.522-.982-1.168-1.097-1.365-.116-.197-.012-.304.086-.402.088-.088.197-.232.296-.347.099-.116.132-.197.197-.33.066-.133.033-.248-.016-.347-.05-.099-.447-1.077-.612-1.474-.161-.387-.325-.335-.447-.34-.117-.005-.251-.005-.385-.005-.133 0-.35.05-.533.248-.183.197-.7.684-.7 1.667 0 .984.717 1.937.817 2.069.101.133 1.41 2.154 3.417 3.023.477.207.85.33 1.14.423.477.152.911.13 1.254.079.384-.057 1.17-.478 1.335-.94.165-.462.165-.858.116-.94-.049-.082-.182-.133-.379-.232z"/>';
+        const tot = (selectedNumbers.length * PRICE_PER_NUMBER).toFixed(2);
+        label.innerHTML = `Invia Scelta<small>€ ${tot}</small>`;
+    }
+}
+
+// Gestisce il clic sul pulsante principale: cerca se non hai selezionato nulla, altrimenti invia
+function handleMainAction() {
+    if (selectedNumbers.length === 0) {
+        openSearch();
+    } else {
+        sendWhatsApp();
+    }
 }
 
 /* ---------- 7. INVIO DELLA PRENOTAZIONE ---------- */
 async function sendWhatsApp() {
-    // nessun numero scelto: avvisa ed esce
-    if (selectedNumbers.length === 0) return alert("Seleziona almeno un numero dal tabellone!");
+    if (selectedNumbers.length === 0) return openSearch();
 
     // 1° tocco: compare la card con nome e indirizzo; l'invio vero parte al 2° tocco
     if (showUserFields()) return;
 
-    const cog = document.getElementById('cognome').value.trim();     // cognome e nome scritti dal cliente
-    const ind = document.getElementById('indirizzo').value.trim();   // indirizzo (facoltativo)
-    if (!cog) { alert("Per favore inserisci il tuo *Cognome*!"); document.getElementById('cognome').focus(); return; } // il nome è obbligatorio
+    const cog = document.getElementById('cognome').value.trim();
+    const ind = document.getElementById('indirizzo').value.trim();
+    if (!cog) { alert("Per favore inserisci il tuo *Cognome*!"); document.getElementById('cognome').focus(); return; }
 
-    xmasCtx();                                      // sblocca l'audio finché il tocco è ancora valido
-    const waWindow = window.open('', '_blank');     // apre subito una scheda vuota (evita il blocco popup), poi ci carica WhatsApp
+    xmasCtx();
+    const waWindow = window.open('', '_blank');
 
     if (db) {
         try {
-            const batch = db.batch();               // gruppo di scritture: o passano tutte o nessuna
+            const batch = db.batch();
             selectedNumbers.forEach(num => {
-                // salva il numero (id del documento) con nome e data/ora del server
                 batch.set(db.collection("tombola").doc(num), { cognome: cog, prenotatoIl: firebase.firestore.FieldValue.serverTimestamp() });
             });
-            await batch.commit();                   // esegue il salvataggio
+            await batch.commit();
         } catch (error) {
             console.error("Errore prenotazione:", error);
-            if (waWindow) waWindow.close();         // chiude la scheda vuota
+            if (waWindow) waWindow.close();
             alert("Prenotazione non riuscita: probabilmente qualcuno ha appena preso uno dei numeri. Controlla il tabellone, riseleziona e riprova.");
-            selectedNumbers = [];                   // azzera la scelta
-            renderTombola();                        // ridisegna il tabellone aggiornato
+            selectedNumbers = [];
+            renderTombola();
             return;
         }
     } else {
-        // ripiego senza Firebase: salva solo nel telefono
         selectedNumbers.forEach(num => { bookedDatabase[num] = cog; });
         localStorage.setItem('tombola_booked', JSON.stringify(bookedDatabase));
     }
 
-    xmasSendSound();                                                 // jingle di invio
-    const totalCost = (selectedNumbers.length * PRICE_PER_NUMBER).toFixed(2); // totale in euro
+    xmasSendSound();
+    const totalCost = (selectedNumbers.length * PRICE_PER_NUMBER).toFixed(2);
 
-    // NOVITÀ: quanti numeri restano liberi dopo questa prenotazione (90 meno i già prenotati meno quelli appena scelti)
-    let liberi = 0;                                                  // contatore dei numeri ancora liberi
+    let liberi = 0;
     for (let i = 1; i <= 90; i++) {
-        const n = i < 10 ? '0' + i : '' + i;                         // "01"... "90"
-        if (!bookedDatabase[n] && !selectedNumbers.includes(n)) liberi++; // libero = non prenotato e non appena scelto
+        const n = i < 10 ? '0' + i : '' + i;
+        if (!bookedDatabase[n] && !selectedNumbers.includes(n)) liberi++;
     }
 
-    // Testo del messaggio WhatsApp (%0A = vai a capo; *testo* = grassetto in WhatsApp)
-    let order = ` *PRENOTAZIONE CARTELLONE DI NATALE* %0A`;     // titolo
-    order += `*Cliente:* ${cog}%0A`;                                 // nome del cliente
-    order += `*Indirizzo:* ${ind ? ind : 'Non specificato'}%0A`;     // indirizzo o "Non specificato"
-    order += `----------------------------------------------%0A`;   // linea di separazione
-    order += ` *Numeri Scelti:* *${selectedNumbers.join(', ')}*%0A`; // numeri prenotati
-    order += `*Quantità:* ${selectedNumbers.length} numeri%0A`;     // quanti numeri
-    order += `*TOTALE DA PAGARE:* *€ ${totalCost}* (Pagamento da vicino)%0A`; // importo
-    order += ` *Estrazione:* 22 Dicembre 2026 - 1° estratto ruota di Napoli%0A`; // data estrazione
-    order += ` *Numeri ancora liberi:* ${liberi > 0 ? liberi + ' su 90' : 'nessuno, cartellone completo!'}%0A`; // NOVITÀ: solo quanti ne restano (lo vedi solo tu)
-    order += `----------------------------------------------%0A`;   // linea di chiusura
-    order += `_Confermo la prenotazione dei numeri scelti._`;        // frase finale in corsivo
+    let order = ` *PRENOTAZIONE CARTELLONE DI NATALE* %0A`;
+    order += `*Cliente:* ${cog}%0A`;
+    order += `*Indirizzo:* ${ind ? ind : 'Non specificato'}%0A`;
+    order += `----------------------------------------------%0A`;
+    order += ` *Numeri Scelti:* *${selectedNumbers.join(', ')}*%0A`;
+    order += `*Quantità:* ${selectedNumbers.length} numeri%0A`;
+    order += `*TOTALE DA PAGARE:* *€ ${totalCost}* (Pagamento da vicino)%0A`;
+    order += ` *Estrazione:* 22 Dicembre 2026 - 1° estratto ruota di Napoli%0A`;
+    order += ` *Numeri ancora liberi:* ${liberi > 0 ? liberi + ' su 90' : 'nessuno, cartellone completo!'}%0A`;
+    order += `----------------------------------------------%0A`;
+    order += `_Confermo la prenotazione dei numeri scelti._`;
 
-    selectedNumbers = [];     // svuota la scelta (dopo aver usato i numeri nel messaggio)
-    renderTombola();          // ridisegna il tabellone
+    selectedNumbers = [];
+    renderTombola();
 
-    const waUrl = `https://wa.me/${MY_NUMBER}?text=${order}`;        // link WhatsApp verso il tuo numero con il testo pronto
-    setTimeout(() => {                                               // aspetta 0,8 s per far sentire il jingle
-        if (waWindow) { waWindow.location.href = waUrl; } else { window.location.href = waUrl; } // apre WhatsApp nella scheda già aperta
+    const waUrl = `https://wa.me/${MY_NUMBER}?text=${order}`;
+    setTimeout(() => {
+        if (waWindow) { waWindow.location.href = waUrl; } else { window.location.href = waUrl; }
     }, 800);
 }
 
 /* ---------- 8. FUMETTO CON IL NOME DI CHI HA PRENOTATO ---------- */
 (function () {
-    const tip = document.createElement('div');                       // il fumetto
+    const tip = document.createElement('div');
     tip.id = 'ownerTip';
-    tip.innerHTML = '<small></small><strong></strong>';              // riga piccola (numero) + riga grande (nome)
+    tip.innerHTML = '<small></small><strong></strong>';
     document.body.appendChild(tip);
-    let currentNum = null, timer = null;                             // numero mostrato ora e timer di chiusura
+    let currentNum = null, timer = null;
 
-    function hide() { tip.classList.remove('show'); currentNum = null; clearTimeout(timer); } // nasconde il fumetto
+    function hide() { tip.classList.remove('show'); currentNum = null; clearTimeout(timer); }
 
     function show(cell) {
-        tip.children[0].textContent = 'Numero ' + cell.dataset.num + ' · prenotato da'; // riga piccola
-        tip.children[1].textContent = cell.dataset.owner;            // nome completo
-        tip.classList.add('show');                                   // lo rende visibile (serve per misurarlo)
-        const r = cell.getBoundingClientRect();                      // posizione della casella
-        const t = tip.getBoundingClientRect();                       // dimensione del fumetto
-        const cx = r.left + r.width / 2;                             // centro della casella
-        const left = Math.max(8, Math.min(cx - t.width / 2, window.innerWidth - t.width - 8)); // lo tiene dentro lo schermo
-        let top = r.top - t.height - 10, below = false;              // di default sopra la casella
-        if (top < 84) { top = r.bottom + 10; below = true; }         // se va sotto l'header fisso (84px) lo mette sotto la casella
+        tip.children[0].textContent = 'Numero ' + cell.dataset.num + ' · prenotato da';
+        tip.children[1].textContent = cell.dataset.owner;
+        tip.classList.add('show');
+        const r = cell.getBoundingClientRect();
+        const t = tip.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const left = Math.max(8, Math.min(cx - t.width / 2, window.innerWidth - t.width - 8));
+        let top = r.top - t.height - 10, below = false;
+        if (top < 84) { top = r.bottom + 10; below = true; }
         tip.style.left = left + 'px';
         tip.style.top = top + 'px';
-        tip.style.setProperty('--ax', (cx - left) + 'px');           // posizione della freccetta
-        tip.classList.toggle('below', below);                        // freccetta in alto se il fumetto è sotto
+        tip.style.setProperty('--ax', (cx - left) + 'px');
+        tip.classList.toggle('below', below);
     }
 
     document.addEventListener('click', e => {
-        const cell = e.target.closest('.num-cell.booked');           // il tocco è su un numero rosso?
-        if (!cell || cell.dataset.num === currentNum) return hide(); // altrove, o stesso numero: chiude
+        const cell = e.target.closest('.num-cell.booked');
+        if (!cell || cell.dataset.num === currentNum) return hide();
         currentNum = cell.dataset.num;
-        show(cell);                                                  // mostra il nome
+        show(cell);
         clearTimeout(timer);
-        timer = setTimeout(hide, 5000);                              // si chiude da solo dopo 5 secondi
+        timer = setTimeout(hide, 5000);
     });
-    window.addEventListener('scroll', hide, { passive: true });      // scorrendo la pagina il fumetto sparisce
-    window.addEventListener('resize', hide);                         // ruotando il telefono sparisce
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('resize', hide);
 })();
 
 /* ---------- 9. MAGIA SULLO SMARTPHONE IN PALIO ---------- */
 (function () {
-    const box = document.querySelector('.prize-magic');              // riquadro dell'immagine del premio
+    const box = document.querySelector('.prize-magic');
     if (!box) return;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // animazioni ridotte?
-    const colors = ['#ffd166', '#e63946', '#2a9d8f', '#ffffff'];     // colori delle stelle dello scoppio
-    const STAR = '\u2726\uFE0E';                                     // simbolo stella
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const colors = ['#ffd166', '#e63946', '#2a9d8f', '#ffffff'];
+    const STAR = '\u2726\uFE0E';
 
-    // Scintille fisse attorno al premio: [x%, y%, dimensione px, ritardo s]
     [[6,12,18,0],[90,8,14,.6],[3,55,12,1.2],[93,50,20,1.8],[10,88,14,.9],[86,86,18,.3],[48,3,12,1.5],[70,93,12,2.1],[78,35,10,.4]]
         .forEach(([x, y, s, d]) => {
             const sp = document.createElement('span');
             sp.className = 'sparkle';
             sp.textContent = STAR;
-            sp.setAttribute('aria-hidden', 'true');                  // nascosta agli screen reader
+            sp.setAttribute('aria-hidden', 'true');
             sp.style.cssText = `left:${x}%;top:${y}%;font-size:${s}px;animation-delay:${d}s`;
             box.appendChild(sp);
         });
 
-    // Scoppio di 16 stelle nel punto (x, y)
     function burst(x, y) {
-        if (calm) return;                                            // niente scoppio con animazioni ridotte
+        if (calm) return;
         for (let i = 0; i < 16; i++) {
             const p = document.createElement('span');
-            const a = (Math.PI * 2 * i / 16) + Math.random() * 0.4;  // direzione
-            const dist = 50 + Math.random() * 70;                    // distanza
+            const a = (Math.PI * 2 * i / 16) + Math.random() * 0.4;
+            const dist = 50 + Math.random() * 70;
             p.className = 'burst';
             p.textContent = STAR;
             p.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * dist}px;--dy:${Math.sin(a) * dist}px;--c:${colors[i % 4]}`;
             box.appendChild(p);
-            setTimeout(() => p.remove(), 950);                       // toglie la stella dopo l'animazione
+            setTimeout(() => p.remove(), 950);
         }
     }
 
-    box.addEventListener('click', e => {                             // al tocco sul premio: scoppio dove tocchi
+    box.addEventListener('click', e => {
         const r = box.getBoundingClientRect();
         burst(e.clientX - r.left, e.clientY - r.top);
     });
 
-    // Scoppio di benvenuto la prima volta che il premio entra nello schermo
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
-            if (entries[0].isIntersecting) {                         // premio visibile almeno al 60%
-                burst(box.clientWidth / 2, box.clientHeight / 2);    // scoppio al centro
-                io.disconnect();                                     // una volta sola
+            if (entries[0].isIntersecting) {
+                burst(box.clientWidth / 2, box.clientHeight / 2);
+                io.disconnect();
             }
         }, { threshold: 0.6 });
         io.observe(box);
@@ -732,40 +806,38 @@ async function sendWhatsApp() {
 })();
 
 /* ---------- 10. CONTO ALLA ROVESCIA ---------- */
-/* 22 dicembre 2026, ore 20:00 (ora italiana) */
 (function countdown() {
-    const target = new Date('2026-12-22T20:00:00+01:00').getTime();  // istante dell'estrazione (+01:00 = ora italiana d'inverno)
-    const pad = (n) => String(n).padStart(2, '0');                   // 5 diventa "05"
+    const target = new Date('2026-12-22T20:00:00+01:00').getTime();
+    const pad = (n) => String(n).padStart(2, '0');
     let timer = null;
     function tick() {
         const box = document.getElementById('countdownBox');
         if (!box) return;
-        const diff = target - Date.now();                            // millisecondi mancanti
-        if (diff <= 0) {                                             // estrazione arrivata
-            box.classList.add('finita');                             // mostra "È il momento dell'estrazione!"
-            if (timer) clearInterval(timer);                         // ferma l'orologio
+        const diff = target - Date.now();
+        if (diff <= 0) {
+            box.classList.add('finita');
+            if (timer) clearInterval(timer);
             return;
         }
-        const sec = Math.floor(diff / 1000);                         // secondi totali mancanti
-        document.getElementById('cdDays').textContent = Math.floor(sec / 86400);              // giorni
-        document.getElementById('cdHours').textContent = pad(Math.floor((sec % 86400) / 3600)); // ore
-        document.getElementById('cdMinutes').textContent = pad(Math.floor((sec % 3600) / 60));  // minuti
-        document.getElementById('cdSeconds').textContent = pad(sec % 60);                       // secondi
+        const sec = Math.floor(diff / 1000);
+        document.getElementById('cdDays').textContent = Math.floor(sec / 86400);
+        document.getElementById('cdHours').textContent = pad(Math.floor((sec % 86400) / 3600));
+        document.getElementById('cdMinutes').textContent = pad(Math.floor((sec % 3600) / 60));
+        document.getElementById('cdSeconds').textContent = pad(sec % 60);
     }
-    function start() { tick(); timer = setInterval(tick, 1000); }    // aggiorna subito, poi ogni secondo
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); // parte quando la pagina è pronta
+    function start() { tick(); timer = setInterval(tick, 1000); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
 /* ---------- 11. AGGIORNAMENTO A MEZZANOTTE ---------- */
-/* 🌙 A mezzanotte la pagina si aggiorna da sola: i numeri di ieri smettono di luccicare */
 (function scheduleMidnight() {
     const n = new Date();
-    const next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 1); // domani alle 00:00:01
-    setTimeout(function () { renderTombola(); scheduleMidnight(); }, next - n);      // ridisegna e si riprogramma per la notte dopo
+    const next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 1);
+    setTimeout(function () { renderTombola(); scheduleMidnight(); }, next - n);
 })();
 
 /* ---------- 12. AVVIO ---------- */
-renderTombola();   // disegna il tabellone appena la pagina si carica
+renderTombola();
 </script>
 </body>
 </html>
